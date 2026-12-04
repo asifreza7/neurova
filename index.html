@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="NEUROVA — a lightweight brain-training game collection.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>NEUROVA — Train Your Mind</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18263b;--text:#edf2f8;--muted:#91a0b5;--line:#26364d;--gold:#d7b56d;--gold2:#f0d79b;--blue:#6da9ff;--green:#63c7a4;--red:#ff7d83;--shadow:0 16px 40px #0003}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--panel2:#edf1f6;--text:#172235;--muted:#64748b;--line:#dce3ec;--gold:#9a722b;--gold2:#c39747;--blue:#326fc0;--green:#218866;--red:#d34e5b;--shadow:0 12px 30px #24344a12}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#d7b56d13,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.app{max-width:980px;margin:auto;padding:18px 16px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 24px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border:1px solid #d7b56d88;border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-weight:800;font-size:19px;background:linear-gradient(145deg,#d7b56d20,#6da9ff0a)}.brand h1{font-size:18px;letter-spacing:.19em;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.17em}.head-actions{display:flex;gap:8px}.icon-btn,.quiet-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 11px}.hero{border:1px solid #d7b56d55;background:linear-gradient(120deg,#d7b56d17,#6da9ff0a 65%,transparent);border-radius:23px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}.eyebrow{color:var(--gold2);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.hero h2{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:520px}.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:11px}.stat strong{display:block;font-size:20px;color:var(--gold2)}.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 2px 12px}.section-head h3{margin:0;font-size:17px}.section-head small{color:var(--muted)}.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.game-card{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:15px;text-align:left;color:var(--text);min-height:142px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}.game-card:active{transform:scale(.98)}.game-card:hover{border-color:#d7b56d99}.game-icon{width:39px;height:39px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:20px;margin-bottom:11px}.game-card strong{display:block;font-size:15px}.game-card small{display:block;color:var(--muted);margin-top:3px;font-size:12px}.tag{display:inline-block;margin-top:10px;color:var(--gold2);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin-top:16px}.progress-track{height:7px;background:var(--panel2);border-radius:20px;overflow:hidden;margin-top:9px}.progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:20px}.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}.nav-btn{flex:1;max-width:180px;border:0;background:transparent;color:var(--muted);padding:8px;border-radius:12px;font-size:12px}.nav-btn.active{background:var(--panel2);color:var(--gold2)}
+.view{display:none}.view.active{display:block}.primary{border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b2431;font-weight:800;border-radius:13px;padding:12px 17px}.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:13px;padding:11px 15px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.game-title{font-size:20px;margin:0}.game-area{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:270px}.game-message{text-align:center;color:var(--muted);margin:5px 0 15px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:440px;margin:15px auto}.memory-card{aspect-ratio:1;border:1px solid var(--line);border-radius:13px;background:var(--panel2);color:var(--text);font-size:clamp(21px,6vw,31px);display:grid;place-items:center}.memory-card.revealed{background:#d7b56d20;border-color:var(--gold);}.memory-card.matched{background:#63c7a420;border-color:var(--green)}.sequence-pad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:330px;margin:22px auto}.seq{aspect-ratio:1;border:0;border-radius:22px;opacity:.72;filter:saturate(.8)}.seq.lit{opacity:1;filter:brightness(1.5);box-shadow:0 0 28px currentColor;transform:scale(.97)}.number-display{text-align:center;font-size:clamp(32px,9vw,50px);font-weight:800;letter-spacing:.18em;padding:30px 5px;color:var(--gold2)}input[type=text],input[type=number]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit}.grid-memory{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:18px auto}.cell{aspect-ratio:1;border:1px solid var(--line);background:var(--panel2);border-radius:9px}.cell.on{background:var(--gold);border-color:var(--gold2)}.cell.selected{background:var(--blue);border-color:var(--blue)}.choice-list{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}.choice{padding:15px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;font-weight:700}.choice.correct{border-color:var(--green);background:#63c7a420}.choice.wrong{border-color:var(--red);background:#ff7d8318}.focus-target{font-size:clamp(50px,15vw,90px);text-align:center;padding:25px;color:var(--gold2);font-weight:800}.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 15px;border-radius:12px;z-index:10;box-shadow:var(--shadow);font-size:13px;max-width:90%;text-align:center}.hidden{display:none!important}.history-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.history-row:last-child{border:0}.badge{border:1px solid #d7b56d66;border-radius:99px;padding:4px 9px;color:var(--gold2);font-size:11px}
+@media(min-width:650px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:26px}.app{padding-top:25px}.game-area{padding:24px}}
+@media(max-width:360px){.app{padding-left:11px;padding-right:11px}.hero-stats{gap:6px}.stat{padding:9px}.cards{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="mark">N</div><div><h1>NEUROVA</h1><small>TRAIN YOUR MIND</small></div></div>
+ <div class="head-actions"><button class="icon-btn" id="themeBtn" aria-label="Change theme">☼</button><button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button></div>
+</header>
+<main>
+<section id="homeView" class="view active">
+ <div class="hero">
+  <div class="eyebrow">Your daily mind practice</div>
+  <h2>Small sessions.<br><span style="color:var(--gold2)">Sharper thinking.</span></h2>
+  <p>Train memory, focus, speed and logic — one calm, focused round at a time.</p>
+  <div class="hero-stats">
+   <div class="stat"><strong id="xpValue">0</strong><span>TOTAL XP</span></div>
+   <div class="stat"><strong id="levelValue">1</strong><span>LEVEL</span></div>
+   <div class="stat"><strong id="streakValue">0</strong><span>DAY STREAK</span></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="row-between"><div><strong>Daily goal</strong><div class="muted small" id="goalText">Complete 3 games today</div></div><span class="badge" id="goalCount">0 / 3</span></div>
+  <div class="progress-track"><i id="goalBar"></i></div>
+ </div>
+ <div class="section-head"><h3>Training studio</h3><small>6 quick games</small></div>
+ <div class="game-grid">
+  <button class="game-card" data-game="match"><div class="game-icon">▦</div><strong>Memory Match</strong><small>Remember pairs and positions</small><span class="tag">Visual memory</span></button>
+  <button class="game-card" data-game="sequence"><div class="game-icon">◈</div><strong>Sequence Recall</strong><small>Repeat the growing pattern</small><span class="tag">Working memory</span></button>
+  <button class="game-card" data-game="number"><div class="game-icon">№</div><strong>Number Memory</strong><small>Recall increasingly long numbers</small><span class="tag">Short-term memory</span></button>
+  <button class="game-card" data-game="spatial"><div class="game-icon">▧</div><strong>Spatial Grid</strong><small>Remember illuminated cells</small><span class="tag">Spatial memory</span></button>
+  <button class="game-card" data-game="focus"><div class="game-icon">◎</div><strong>Focus Sprint</strong><small>Find the target under time pressure</small><span class="tag">Attention & speed</span></button>
+  <button class="game-card" data-game="logic"><div class="game-icon">⌁</div><strong>Pattern Logic</strong><small>Complete simple number patterns</small><span class="tag">Reasoning</span></button>
+ </div>
+ <div class="section-head"><h3>Level progress</h3><small id="levelProgressText">0 / 100 XP</small></div>
+ <div class="panel" style="margin-top:0"><div class="row-between"><strong id="levelLabel">Novice mind</strong><span class="muted small" id="nextLevel">100 XP to next level</span></div><div class="progress-track"><i id="levelBar"></i></div></div>
+</section>
+<section id="statsView" class="view">
+ <div class="section-head"><h3>Your progress</h3><small>Stored on this device</small></div>
+ <div class="hero"><div class="eyebrow">Training record</div><h2 id="statsTitle">Keep showing up.</h2><p>Your scores and practice history will build here as you play.</p><div class="hero-stats"><div class="stat"><strong id="gamesPlayed">0</strong><span>GAMES PLAYED</span></div><div class="stat"><strong id="bestScore">—</strong><span>BEST SCORE</span></div><div class="stat"><strong id="minutesPlayed">0</strong><span>MINUTES</span></div></div></div>
+ <div class="section-head"><h3>Recent sessions</h3><small>Latest 10</small></div><div class="panel" id="historyList"><p class="muted small">No sessions yet. Play a game to start your record.</p></div>
+ <div class="actions"><button class="secondary" id="exportBtn">Export progress</button><button class="secondary" id="resetBtn">Reset data</button></div>
+</section>
+<section id="settingsView" class="view">
+ <div class="section-head"><h3>Settings</h3><small>Personalise your practice</small></div>
+ <div class="panel">
+  <div class="row-between"><div><strong>Appearance</strong><div class="muted small">Switch between dark and light</div></div><button class="secondary" id="themeSetting">Dark</button></div>
+  <div class="history-row"><span>Sound effects</span><button class="secondary" id="soundSetting">On</button></div>
+  <div class="history-row"><span>Vibration</span><button class="secondary" id="vibeSetting">On</button></div>
+  <div class="history-row"><span>Difficulty</span><select id="difficulty" class="secondary"><option value="easy">Gentle</option><option value="normal" selected>Balanced</option><option value="hard">Challenge</option></select></div>
+ </div>
+ <div class="panel"><strong>About NEUROVA</strong><p class="muted small">A lightweight, offline-friendly brain-training playground. Your progress stays in this browser on this device. NEUROVA is for practice and entertainment; it does not measure or diagnose intelligence or medical memory conditions.</p><p class="muted small">Version 1.0 · No account · No ads · No external libraries</p></div>
+</section>
+<section id="playView" class="view">
+ <div class="game-top"><button class="quiet-btn" id="backBtn">← Back</button><span class="badge" id="gameBadge">TRAINING</span></div>
+ <h2 class="game-title" id="gameTitle">Game</h2>
+ <p class="muted small" id="gameSubtitle">A short training round</p>
+ <div class="game-area" id="gameArea"></div>
+</section>
+</main>
+</div>
+<nav class="bottom-nav">
+ <button class="nav-btn active" data-view="homeView">⌂<br>Home</button><button class="nav-btn" data-view="statsView">▥<br>Progress</button><button class="nav-btn" data-view="settingsView">⚙<br>Settings</button>
+</nav>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+(()=> {
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const STORE='neurova_v1';
+const defaults={xp:0,streak:0,lastDay:'',todayCount:0,todayKey:'',games:0,best:0,minutes:0,history:[],theme:'dark',sound:true,vibe:true,difficulty:'normal'};
+let data={...defaults};try{data={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch(e){}
+let currentGame='',gameStart=0,roundScore=0,gameState={},timers=[],audioCtx=null;
+const dayKey=()=>new Date().toLocaleDateString('en-CA');
+function save(){try{localStorage.setItem(STORE,JSON.stringify(data))}catch(e){toast('Storage is full. Export your progress and clear old data.')}} 
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),2200)}
+function beep(freq=520,duration=.09){if(!data.sound)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.07,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+function vibrate(ms=20){if(data.vibe&&navigator.vibrate)navigator.vibrate(ms)}
+function setTheme(){document.documentElement.dataset.theme=data.theme;$('#themeBtn').textContent=data.theme==='dark'?'☼':'☾';$('#themeSetting').textContent=data.theme==='dark'?'Dark':'Light';}
+function refresh(){
+ $('#xpValue').textContent=data.xp;$('#levelValue').textContent=Math.floor(data.xp/100)+1;$('#streakValue').textContent=data.streak;
+ const today=dayKey();if(data.todayKey!==today){data.todayKey=today;data.todayCount=0;save()}
+ $('#goalCount').textContent=Math.min(data.todayCount,3)+' / 3';$('#goalBar').style.width=Math.min(100,data.todayCount/3*100)+'%';
+ const levelXp=data.xp%100;$('#levelProgressText').textContent=levelXp+' / 100 XP';$('#levelBar').style.width=levelXp+'%';$('#nextLevel').textContent=(100-levelXp)+' XP to next level';
+ const labels=['Novice mind','Curious thinker','Pattern seeker','Focused learner','Memory explorer','Neuro champion'];$('#levelLabel').textContent=labels[Math.min(labels.length-1,Math.floor(data.xp/200))];
+ $('#gamesPlayed').textContent=data.games;$('#bestScore').textContent=data.best||'—';$('#minutesPlayed').textContent=data.minutes;
+ $('#historyList').innerHTML=data.history.length?data.history.slice(0,10).map(h=>`<div class="history-row"><span>${escapeHTML(h.name)}<br><small class="muted">${escapeHTML(h.date)}</small></span><strong>+${h.xp} XP</strong></div>`).join(''):'<p class="muted small">No sessions yet. Play a game to start your record.</p>';
+ $('#soundSetting').textContent=data.sound?'On':'Off';$('#vibeSetting').textContent=data.vibe?'On':'Off';$('#difficulty').value=data.difficulty;
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function startGame(id){clearTimers();currentGame=id;gameStart=Date.now();roundScore=0;gameState={};showView('playView');const names={match:['Memory Match','Reveal cards and find all matching pairs.'],sequence:['Sequence Recall','Watch the pattern, then repeat it in order.'],number:['Number Memory','Memorise the number before it disappears.'],spatial:['Spatial Grid','Remember the highlighted squares.'],focus:['Focus Sprint','Tap only the matching target.'],logic:['Pattern Logic','Choose the number that completes the sequence.']};$('#gameTitle').textContent=names[id][0];$('#gameSubtitle').textContent=names[id][1];$('#gameBadge').textContent=data.difficulty.toUpperCase();({match:matchStart,sequence:sequenceStart,number:numberStart,spatial:spatialStart,focus:focusStart,logic:logicStart})[id]()}
+function finish(score,name=currentGame){clearTimers();const elapsed=Math.max(1,Math.round((Date.now()-gameStart)/60000));const xp=Math.max(5,Math.round(score));data.xp+=xp;data.games++;data.minutes+=elapsed;data.best=Math.max(data.best,score);const today=dayKey();if(data.todayKey!==today){data.todayKey=today;data.todayCount=0}data.todayCount++;if(data.lastDay!==today){const yesterday=new Date(Date.now()-86400000).toLocaleDateString('en-CA');data.streak=data.lastDay===yesterday?data.streak+1:1;data.lastDay=today}data.history.unshift({name:({match:'Memory Match',sequence:'Sequence Recall',number:'Number Memory',spatial:'Spatial Grid',focus:'Focus Sprint',logic:'Pattern Logic'})[name]||name,date:new Date().toLocaleString(),xp});data.history=data.history.slice(0,30);save();refresh();beep(760,.16);vibrate(45);
+ $('#gameArea').innerHTML=`<div style="text-align:center;padding:24px 5px"><div class="eyebrow">ROUND COMPLETE</div><div style="font-size:54px;color:var(--gold2);font-weight:800;margin:8px">+${xp} XP</div><h3 style="margin:0">Well done.</h3><p class="muted">Your score: ${score}. Keep practising consistently.</p><div class="actions" style="justify-content:center"><button class="primary" id="againBtn">Play again</button><button class="secondary" id="homeBtn">Home</button></div></div>`;
+ $('#againBtn').onclick=()=>startGame(name);$('#homeBtn').onclick=()=>{showView('homeView');refresh()};
+}
+function intro(text,button,fn){$('#gameArea').innerHTML=`<p class="game-message">${text}</p><div class="actions" style="justify-content:center"><button class="primary" id="startRound">${button}</button></div>`;$('#startRound').onclick=fn}
+function diff(){return data.difficulty==='easy'?0:data.difficulty==='hard'?2:1}
+function matchStart(){let pairs=diff()===0?6:diff()===1?8:10;let symbols=['◆','●','▲','✦','☾','♥','♣','★','⬟','☼'].slice(0,pairs);let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);gameState={deck,opened:[],matched:[],moves:0};intro(`Find ${pairs} matching pairs. Try to use as few moves as possible.`,'Start matching',()=>renderMatch())}
+function renderMatch(){const s=gameState;$('#gameArea').innerHTML=`<div class="row-between small muted"><span>Moves: <b id="moves">${s.moves}</b></span><span>Pairs: <b>${s.matched.length/2}/${s.deck.length/2}</b></span></div><div class="cards">${s.deck.map((v,i)=>`<button class="memory-card ${s.matched.includes(i)?'matched':''} ${s.opened.includes(i)?'revealed':''}" data-card="${i}">${s.matched.includes(i)||s.opened.includes(i)?v:'?'}</button>`).join('')}</div><p class="game-message">Tap two cards to reveal them.</p>`;
+ $$('.memory-card').forEach(b=>b.onclick=()=>{const i=+b.dataset.card;if(s.opened.length===2||s.opened.includes(i)||s.matched.includes(i))return;s.opened.push(i);beep(450);renderMatch();if(s.opened.length===2){s.moves++;if(s.deck[s.opened[0]]===s.deck[s.opened[1]]){s.matched.push(...s.opened);s.opened=[];beep(680);if(s.matched.length===s.deck.length)finish(Math.max(10,100-s.moves*2),'match');else renderMatch()}else{later(()=>{s.opened=[];renderMatch()},700)}}});
+}
+const colors=['#e76f73','#e6b84e','#4f9bd7','#62b997'];
+function sequenceStart(){gameState={seq:[],input:[],level:0,showing:false};intro('Watch the coloured pads light up, then repeat the sequence. Each round adds one step.','Begin',sequenceNext)}
+function sequenceNext(){const s=gameState;s.seq.push(Math.floor(Math.random()*4));s.input=[];s.showing=true;$('#gameArea').innerHTML=`<p class="game-message">Memorise the sequence · Level ${s.seq.length}</p><div class="sequence-pad">${colors.map((c,i)=>`<button class="seq" data-seq="${i}" style="background:${c}"></button>`).join('')}</div>`;let idx=0;function flash(){if(idx>=s.seq.length){s.showing=false;$('#gameArea').querySelector('.game-message').textContent='Your turn — repeat the sequence';return}const n=s.seq[idx++],el=$(`[data-seq="${n}"]`);el.classList.add('lit');beep(360+n*120,.16);later(()=>{el.classList.remove('lit');later(flash,180)},350)}later(flash,350);$$('.seq').forEach(b=>b.onclick=()=>{if(s.showing)return;const n=+b.dataset.seq;s.input.push(n);beep(360+n*120);if(n!==s.seq[s.input.length-1]){finish(Math.max(5,(s.seq.length-1)*12),'sequence');return}if(s.input.length===s.seq.length){if(s.seq.length>= (data.difficulty==='hard'?14: data.difficulty==='easy'?7:10)){finish(s.seq.length*12,'sequence')}else later(sequenceNext,550)}})}
+function numberStart(){gameState={level:0};numberNext()}
+function numberNext(){const s=gameState;s.level++;const len=Math.min(3+s.level+diff(),15);const num=Array.from({length:len},()=>Math.floor(Math.random()*10)).join('');s.num=num;const area=$('#gameArea');area.innerHTML=`<p class="game-message">Memorise this number · ${len} digits</p><div class="number-display">${num}</div><p class="game-message">It will disappear shortly…</p>`;later(()=>{area.innerHTML=`<p class="game-message">Enter the number you saw.</p><input id="numberInput" type="text" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="Type the number"><div class="actions"><button class="primary" id="checkNumber">Check answer</button></div>`;$('#checkNumber').onclick=()=>{if($('#numberInput').value.trim()===s.num){beep(700);if(s.level>=(data.difficulty==='hard'?9: data.difficulty==='easy'?5:7)){finish(s.level*14,'number')}else numberNext()}else{finish(Math.max(5,(s.level-1)*14),'number')}}},Math.max(1300,2600-diff()*400))}
+function spatialStart(){gameState={level:0};spatialNext()}
+function spatialNext(){const s=gameState;s.level++;const count=Math.min(3+s.level+diff(),14),cells=Array.from({length:25},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,count);s.cells=cells;s.picked=[];$('#gameArea').innerHTML=`<p class="game-message">Remember ${count} highlighted squares · Level ${s.level}</p><div class="grid-memory">${Array.from({length:25},(_,i)=>`<button class="cell ${cells.includes(i)?'on':''}" data-cell="${i}" aria-label="Grid cell"></button>`).join('')}</div>`;later(()=>{$$('.cell').forEach(c=>c.classList.remove('on'));$('#gameArea').querySelector('.game-message').textContent='Select every square that was highlighted.';$$('.cell').forEach(c=>c.onclick=()=>{const i=+c.dataset.cell;if(s.picked.includes(i))return;s.picked.push(i);c.classList.add('selected');if(!cells.includes(i)){finish(Math.max(5,(s.level-1)*12),'spatial');return}if(s.picked.length===cells.length){if(s.level>=(data.difficulty==='hard'?9:data.difficulty==='easy'?5:7))finish(s.level*12,'spatial');else later(spatialNext,500)}})},1800+diff()*250)}
+function focusStart(){gameState={round:0,score:0};focusNext()}
+function focusNext(){const s=gameState;if(s.round>=12){finish(s.score*5,'focus');return}s.round++;const target=['●','◆','▲','■'][Math.floor(Math.random()*4)],choices=Array.from({length:4},()=>['●','◆','▲','■'][Math.floor(Math.random()*4)]);choices[Math.floor(Math.random()*4)]=target;$('#gameArea').innerHTML=`<p class="game-message">Round ${s.round}/12 · Tap the ${target}</p><div class="focus-target">${target}</div><div class="choice-list">${choices.map((v,i)=>`<button class="choice" data-choice="${i}">${v}</button>`).join('')}</div>`;let done=false;$$('.choice').forEach(b=>b.onclick=()=>{if(done)return;done=true;if(choices[+b.dataset.choice]===target){s.score++;b.classList.add('correct');beep(650)}else{b.classList.add('wrong');beep(180)}later(focusNext,250)});later(()=>{if(!done)focusNext()},2500)}
+const puzzles=[{q:'2, 4, 6, 8, ?',a:10,o:[9,10,12,14]},{q:'3, 6, 12, 24, ?',a:48,o:[36,42,48,54]},{q:'1, 1, 2, 3, 5, ?',a:8,o:[6,7,8,9]},{q:'20, 17, 14, 11, ?',a:8,o:[7,8,9,10]},{q:'2, 5, 10, 17, ?',a:26,o:[24,25,26,28]},{q:'4, 9, 16, 25, ?',a:36,o:[30,32,36,49]},{q:'1, 4, 9, 16, ?',a:25,o:[20,24,25,30]},{q:'5, 10, 20, 40, ?',a:80,o:[60,70,80,90]}];
+function logicStart(){gameState={round:0,score:0,items:[...puzzles].sort(()=>Math.random()-.5)};logicNext()}
+function logicNext(){const s=gameState;if(s.round>= (data.difficulty==='hard'?8:data.difficulty==='easy'?4:6)){finish(s.score*15,'logic');return}const p=s.items[s.round++];$('#gameArea').innerHTML=`<p class="game-message">Question ${s.round} · Find the missing number</p><div class="number-display" style="font-size:clamp(23px,6vw,34px);letter-spacing:.04em">${p.q}</div><div class="choice-list">${p.o.map(n=>`<button class="choice" data-answer="${n}">${n}</button>`).join('')}</div>`;$$('.choice').forEach(b=>b.onclick=()=>{const ok=+b.dataset.answer===p.a;if(ok){s.score++;b.classList.add('correct');beep(700)}else{b.classList.add('wrong');beep(180)}later(logicNext,450)})}
+$$('.game-card').forEach(b=>b.onclick=()=>startGame(b.dataset.game));
+$$('.nav-btn').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$('#backBtn').onclick=()=>{clearTimers();showView('homeView')};
+function toggleTheme(){data.theme=data.theme==='dark'?'light':'dark';save();setTheme()}
+$('#themeBtn').onclick=toggleTheme;$('#themeSetting').onclick=toggleTheme;
+$('#soundBtn').onclick=()=>{data.sound=!data.sound;save();$('#soundBtn').textContent=data.sound?'♫':'♩';refresh()};
+$('#soundSetting').onclick=()=>{data.sound=!data.sound;save();refresh()};
+$('#vibeSetting').onclick=()=>{data.vibe=!data.vibe;save();refresh()};
+$('#difficulty').onchange=e=>{data.difficulty=e.target.value;save();refresh()};
+$('#exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='neurova-progress.json';a.click();URL.revokeObjectURL(url);toast('Progress export prepared.')};
+$('#resetBtn').onclick=()=>{if(confirm('Delete all NEUROVA progress on this device? This cannot be undone.')){data={...defaults};save();refresh();toast('Progress reset.')}};
+setTheme();refresh();$('#soundBtn').textContent=data.sound?'♫':'♩';
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
