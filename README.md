@@ -1,18 +1,21 @@
-# NEUROVA v2.0
+# NEUROVA 3.0
 
-Mobile-first, lightweight brain-training PWA. No frameworks, external libraries, ads, paid APIs or accounts.
+A free, lightweight, offline-capable cognitive training PWA.
 
-## Games
-Memory Match, Sequence Recall, Number Memory, Spatial Grid, Focus Sprint, Pattern Logic, Word Recall, Reaction Test, Odd One Out and Path Memory.
+## Files
+- `index.html` — complete app (HTML, CSS and vanilla JavaScript)
+- `manifest.webmanifest` — install metadata
+- `sw.js` — offline cache
+- `icon.svg` — app icon
 
-## Features
-XP, levels, daily mission and bonus, streaks, daily challenge, achievements, seven-day XP chart, recent session history, three difficulty settings, dark/light theme, sound, vibration, backup export/import, local storage and offline caching.
+## Publish on GitHub Pages
+1. Open your existing `neurova` GitHub repository.
+2. Replace `index.html`, `manifest.webmanifest`, `sw.js`, and `icon.svg` with these files.
+3. Commit the changes to the branch/folder configured for GitHub Pages.
+4. Open `https://asifreza7.github.io/neurova/` in Chrome.
+5. If the old version remains, clear the site's cache or reload after a short wait.
 
-## Update existing GitHub Pages site
-1. Download and extract this ZIP.
-2. Open your existing `neurova` GitHub repository.
-3. Upload and replace `index.html`, `manifest.webmanifest`, `sw.js`, and `icon.svg` in the repository root.
-4. Commit changes.
-5. Open the site in Chrome. If an old version remains, close the installed app, open the website in Chrome and refresh. Service-worker updates may take a short while; if needed clear only the site's cached files and reload.
-
-Your old v1 progress is imported automatically the first time v2 runs in the same browser. It is safer to use Export backup before updating. Progress is local to this browser/device; use Export/Import to transfer it.
+## Notes
+- No libraries, APIs, accounts, ads, or paid services.
+- Data is stored locally in this browser. Use Export backup before clearing browser data.
+- The app's indicators are practice metrics, not validated IQ or clinical cognitive assessments.
