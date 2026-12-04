@@ -1,11 +1,11 @@
 {
   "name": "NEUROVA \u2014 Train Your Mind",
   "short_name": "NEUROVA",
-  "description": "Lightweight memory, focus, speed and logic games.",
+  "description": "A lightweight daily brain-training game collection.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
+  "background_color": "#09111e",
   "theme_color": "#101827",
   "icons": [
     {

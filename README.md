@@ -1,27 +1,18 @@
-# NEUROVA
+# NEUROVA v2.0
 
-A lightweight, free, mobile-first brain-training PWA.
+Mobile-first, lightweight brain-training PWA. No frameworks, external libraries, ads, paid APIs or accounts.
 
-## Included
-- Memory Match
-- Sequence Recall
-- Number Memory
-- Spatial Grid
-- Focus Sprint
-- Pattern Logic
-- XP, levels, daily goal, streak, session history
-- Dark/light theme, sound and vibration toggles
-- Local progress storage and JSON export
-- Service-worker offline caching
+## Games
+Memory Match, Sequence Recall, Number Memory, Spatial Grid, Focus Sprint, Pattern Logic, Word Recall, Reaction Test, Odd One Out and Path Memory.
 
-## Publish with GitHub Pages
-1. Extract this ZIP.
-2. Upload **all files inside the NEUROVA folder** to the root of your GitHub repository (not the ZIP itself).
-3. In GitHub: Settings → Pages → Deploy from a branch → choose `main` and `/ (root)` → Save.
-4. Open the Pages URL in Chrome on Android.
-5. Use Chrome menu → Add to Home screen / Install app.
+## Features
+XP, levels, daily mission and bonus, streaks, daily challenge, achievements, seven-day XP chart, recent session history, three difficulty settings, dark/light theme, sound, vibration, backup export/import, local storage and offline caching.
 
-## Notes
-- No paid service, account, ads, framework, or external library is used.
-- Progress is stored in the browser on the current device. Clearing browser site data can erase it; use Export progress periodically.
-- Offline mode works after the site has loaded once while online and the service worker has installed.
+## Update existing GitHub Pages site
+1. Download and extract this ZIP.
+2. Open your existing `neurova` GitHub repository.
+3. Upload and replace `index.html`, `manifest.webmanifest`, `sw.js`, and `icon.svg` in the repository root.
+4. Commit changes.
+5. Open the site in Chrome. If an old version remains, close the installed app, open the website in Chrome and refresh. Service-worker updates may take a short while; if needed clear only the site's cached files and reload.
+
+Your old v1 progress is imported automatically the first time v2 runs in the same browser. It is safer to use Export backup before updating. Progress is local to this browser/device; use Export/Import to transfer it.
