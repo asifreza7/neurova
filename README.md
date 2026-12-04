@@ -1,21 +1,22 @@
-# NEUROVA 3.0
+# NEUROVA 4.0 — Premium Cognitive Training
 
-A free, lightweight, offline-capable cognitive training PWA.
+## What's new
+- Premium responsive interface with refined dark/light themes.
+- Neuro Coach recommends practice for the least-practised / lowest-scoring skill.
+- Milestones for sessions, streak, XP, game variety, and coverage of all four skill areas.
+- Clearer practice profile and distinction between practice scores and validated cognitive assessments.
+- Existing ten games, XP, levels, daily goal, history, adaptive difficulty, local save, export/import, and offline PWA support retained.
+- Path Memory now guarantees a route without duplicate cells.
 
-## Files
-- `index.html` — complete app (HTML, CSS and vanilla JavaScript)
-- `manifest.webmanifest` — install metadata
-- `sw.js` — offline cache
-- `icon.svg` — app icon
+## Publish
+1. Extract the ZIP.
+2. Open your existing GitHub repository for Neurova.
+3. Replace `index.html`, `manifest.webmanifest`, `sw.js`, and `icon.svg`.
+4. Commit changes to the branch/folder used by GitHub Pages.
+5. Open the published app in Chrome and refresh. If an older build persists, clear the site's cached data once.
 
-## Publish on GitHub Pages
-1. Open your existing `neurova` GitHub repository.
-2. Replace `index.html`, `manifest.webmanifest`, `sw.js`, and `icon.svg` with these files.
-3. Commit the changes to the branch/folder configured for GitHub Pages.
-4. Open `https://asifreza7.github.io/neurova/` in Chrome.
-5. If the old version remains, clear the site's cache or reload after a short wait.
-
-## Notes
-- No libraries, APIs, accounts, ads, or paid services.
-- Data is stored locally in this browser. Use Export backup before clearing browser data.
-- The app's indicators are practice metrics, not validated IQ or clinical cognitive assessments.
+## Data and science
+- Data is stored locally. Export a backup before clearing browser/site data.
+- V4 attempts to import V3 local data from `neurova_v3`.
+- No login, server, external API, subscription, or ads.
+- This is game-based practice, not a validated IQ test, clinical assessment, or proven way to rapidly increase general intelligence.

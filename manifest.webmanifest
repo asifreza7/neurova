@@ -1,11 +1,11 @@
 {
-  "name": "NEUROVA \u2014 Train Your Mind",
+  "name": "NEUROVA \u2014 Premium Cognitive Training",
   "short_name": "NEUROVA",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0c1220",
-  "theme_color": "#101827",
-  "description": "A lightweight cognitive training playground.",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "description": "Premium, offline-capable cognitive practice studio.",
   "icons": [
     {
       "src": "icon.svg",
